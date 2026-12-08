@@ -16,6 +16,9 @@ kubectl cluster-info
   kubectl logs myapp-pod
   kubectl port-forward pod/myapp-pod 8080:80
 
+  spec: --nie tworzy zmiennych środowiskowych na podstawie service'ów w pod poza zm. kubernetes, teraz używajmy dns
+    enableServicesLinks: false
+
 # node
   kubectl get nodes -o wide
   kubectl describe node <name>
@@ -31,13 +34,30 @@ kubectl cluster-info
   kubectl get pods -l 'test-label in (my-label)'
 
 # service
+  # NodePort - wystawiamy poza klaster
   kubectl expose pod myapp-pod --type=NodePort --port=80
   kubectl get service  # odwrótnie jak w przypadku dockera `<IP of worker node>:<exposed port>`
+  kubectl get endpointslice
   
   kubectl apply -f service.yaml
   kubectl exec -ti myapp-pod -- curl my-app-service
   kubectl exec -ti myapp-pod -- curl my-app-service.default.svc.cluster.local
   kubectl exec -ti myapp-pod -- cat /etc/resolv.conf
+
+  # ClusterIP (default) - wewnątrz klastra
+
+  # LoadBalancer - wymaga dedykowany fizyczny LB przed klastrem (wtedy normalny port)
+
+  # ExternalName - przekierowanie na poziomie dns
+    kubectl exec -ti myapp-pod -- curl google-service
+
+    metadata:
+      name: google-service
+    spec:
+      type: ExternalName
+      externalName: "google.com"  
+
+  
 
 
 
