@@ -19,6 +19,9 @@ kubectl cluster-info
   spec: --nie tworzy zmiennych środowiskowych na podstawie service'ów w pod poza zm. kubernetes, teraz używajmy dns
     enableServicesLinks: false
 
+  # probes Liveness, Readiness and Startup
+    https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
+
 # node
   kubectl get nodes -o wide
   kubectl describe node <name>
