@@ -1,1 +1,44 @@
 
+kubectl config current-context
+kubectl config get-contexts
+kubectl cluster-info
+
+# w katalogu domowym config
+~/.kube/config 
+
+# pods
+  kubectl apply -f pod.yaml
+  kubectl get pods
+  kubectl get pods -A
+  kubectl get all
+  kubectl get pod -A --selector="app=myapp"
+  kubectl exec -ti myapp-pod -- curl localhost
+  kubectl logs myapp-pod
+  kubectl port-forward pod/myapp-pod 8080:80
+
+# node
+  kubectl get nodes -o wide
+  kubectl describe node <name>
+
+# Labele - ważne również w kontekście rozrzucania ruchu w service
+  kubectl get pods -A --show-labels
+  kubectl get pods -l environment=production,tier=frontend
+  kubectl get pods -A -l 'tier in(control-plane)'
+  kubectl get pods -A -l 'tier in(control-plane),component notin(kube-scheduler)'
+  
+  kubectl label pod/myapp-pod test-label=my-label
+  kubectl get pods -l test-label=my-label
+  kubectl get pods -l 'test-label in (my-label)'
+
+# service
+  kubectl expose pod myapp-pod --type=NodePort --port=80
+  kubectl get service  # odwrótnie jak w przypadku dockera `<IP of worker node>:<exposed port>`
+  
+  kubectl apply -f service.yaml
+  kubectl exec -ti myapp-pod -- curl my-app-service
+  kubectl exec -ti myapp-pod -- curl my-app-service.default.svc.cluster.local
+  kubectl exec -ti myapp-pod -- cat /etc/resolv.conf
+
+
+
+
