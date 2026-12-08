@@ -19,7 +19,7 @@ kubectl cluster-info
   spec: --nie tworzy zmiennych środowiskowych na podstawie service'ów w pod poza zm. kubernetes, teraz używajmy dns
     enableServicesLinks: false
 
-  # probes Liveness, Readiness and Startup
+  # probes Liveness, Readiness and Startup  (exec, HTTPGet, TCP, gRPC)n
     https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
 
 # node
@@ -47,6 +47,17 @@ kubectl cluster-info
   kubectl exec -ti myapp-pod -- curl my-app-service.default.svc.cluster.local
   kubectl exec -ti myapp-pod -- cat /etc/resolv.conf
 
+  # targetport do przekierowania w service
+    ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: 9376
+    - name: https
+      protocol: TCP
+      port: 443
+      targetPort: 9377
+
   # ClusterIP (default) - wewnątrz klastra
 
   # LoadBalancer - wymaga dedykowany fizyczny LB przed klastrem (wtedy normalny port)
@@ -60,8 +71,16 @@ kubectl cluster-info
       type: ExternalName
       externalName: "google.com"  
 
+# ReplicaSet - kontroluje labele
+  kubectl apply -f replica-set.yaml
+  kubectl describe rs replicate-my-app
+  kubectl scale rs replicate-my-app --replicas=3
+  kubectl get all
+  kubectl delete rs replicate-my-app
+  ubectl delete rs replicate-my-app --cascade=false
   
-
+# eventy na klastrze (np. działanie RS)
+  kubectl get events
 
 
 
