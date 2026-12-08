@@ -2,3 +2,8 @@ minikube - k8s cluster, 1 node, local
 kvm - virtual machine, based on linux kernel (better not to use with docker on the same machine), alternative for virtualbox
 kubeadm - cluster type
 kind - cluster type
+
+Service LoadBalancer:
+  fizyczny LB:
+    komercyjny F5
+    niekomercyjny kube-vip,   metal LB
