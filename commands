@@ -2,6 +2,7 @@
 kubectl config current-context
 kubectl config get-contexts
 kubectl cluster-info
+kubectl config set-context --current <nazwa_ns>
 
 # w katalogu domowym config
 ~/.kube/config 
@@ -89,20 +90,25 @@ kubectl cluster-info
 # eventy na klastrze (np. działanie RS)
   kubectl get events
 
-# deployment (default strategy rollingupdate z maxSurge & maxUnavailable ), recreate (uwaga initialDelaySeconds w readinessProbe), 
-kubectl scale deployment/nginx-deployment --replicas=0
-kubectl scale deployment nginx-deployment --replicas=3
-kubectl rollout history deployments/nginx-deployment
-kubectl rollout history deployment/nginx-deployment --revision=1
-kubectl rollout status deployment pkad 
-kubectl annotate deployment/nginx-deployment kubernetes.io/change-cause="env updated"
-kubectl rollout undo deployment nginx-deployment
-kubectl annotate deployment/nginx-deployment kubernetes.io/change-cause="env removed"
+# deployment (default strategy rollingupdate z maxSurge & maxUnavailable 25%), recreate (uwaga initialDelaySeconds w readinessProbe), 
+  kubectl scale deployment/nginx-deployment --replicas=0
+  kubectl scale deployment nginx-deployment --replicas=3
+  kubectl rollout history deployments/nginx-deployment
+  kubectl rollout history deployment/nginx-deployment --revision=1
+  kubectl rollout status deployment pkad 
+  kubectl annotate deployment/nginx-deployment kubernetes.io/change-cause="env updated"
+  kubectl rollout undo deployment nginx-deployment
+  kubectl annotate deployment/nginx-deployment kubernetes.io/change-cause="env removed"
+  # restart podów zgodnie ze strategia
+    kubectl rollout restart deployment pkad  
 
 # namespace
   kubectx
   kubectl ns staging
   kubectl ns -
+  kubectl get namespaces
+  kubectl create ns nazwa
+  kubectl apply -f . -n nazwa
   
 
 
