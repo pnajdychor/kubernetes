@@ -18,7 +18,7 @@ kubectl cluster-info
   # debug
   kubectl logs myapp-pod
   kubectl logs -l app=myapp
-  kubectl get pods -l app=myapp -o jsonpath='{.items[0].metadata.name}'
+  kubectl get pods -l app=myapp -o jsonpath='{.items[0].metadata.name}' # name poda z labela
   kubectl exec -ti $(kubectl get pods -l app=myapp -o jsonpath='{.items[0].metadata.name}') -- env | grep TEST_ENV
   kubectl exec -ti $(kubectl get pods -l app=myapp -o jsonpath='{.items[0].metadata.name}') -- cat /etc/resolv.conf
   kubectl exec -ti $(kubectl get pods -l app=myapp -o jsonpath='{.items[0].metadata.name}') -- curl my-app-service
@@ -26,7 +26,7 @@ kubectl cluster-info
   spec: --nie tworzy zmiennych środowiskowych na podstawie service'ów w pod poza zm. kubernetes, teraz używajmy dns
     enableServicesLinks: false
 
-  # probes Liveness, Readiness and Startup  (exec, HTTPGet, TCP, gRPC)n
+  # probes Liveness (restarts), Readiness (get traffic) and Startup  (exec, HTTPGet, TCP, gRPC)
     https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
 
 # node
