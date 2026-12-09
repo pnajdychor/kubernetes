@@ -1,8 +1,4 @@
 
-kubectl config current-context
-kubectl config get-contexts
-kubectl cluster-info
-kubectl config set-context --current <nazwa_ns>
 
 # w katalogu domowym config
 ~/.kube/config 
@@ -103,12 +99,33 @@ kubectl config set-context --current <nazwa_ns>
     kubectl rollout restart deployment pkad  
 
 # namespace
+    $ alias kubens='kubectl config set-context --current --namespace '
+    $ alias kubectx='kubectl config use-context '
   kubectx
   kubectl ns staging
   kubectl ns -
   kubectl get namespaces
   kubectl create ns nazwa
   kubectl apply -f . -n nazwa
+  kubectl config set-context --current <nazwa_ns>
+  kubectl config current-context
+  kubectl config get-contexts
+  kubectl cluster-info
+
+# job
+    backoffLimit:  6
+    parallelism: 1
+    restartPolicy: Never
+
+# cronjob
+    concurrencyPolicy: Forbid (replace, allow - 110 pods/node!!!)
+    successfulJobsHistoryLimit: 1
+    timezone
+
+    kubectl get job,cj,pod
+    kubectl delete jobs --all
+    
+
   
 
 
