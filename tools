@@ -7,3 +7,7 @@ Service LoadBalancer:
   fizyczny LB:
     komercyjny F5
     niekomercyjny kube-vip,   metal LB
+
+Pluginy:
+  kubectx
+  kubens
