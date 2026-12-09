@@ -11,3 +11,4 @@ Service LoadBalancer:
 Pluginy:
   kubectx
   kubens
+  do shella zsh powerlevel10k / oh my posh / oh my zsh
