@@ -13,8 +13,15 @@ kubectl cluster-info
   kubectl get all
   kubectl get pod -A --selector="app=myapp"
   kubectl exec -ti myapp-pod -- curl localhost
-  kubectl logs myapp-pod
   kubectl port-forward pod/myapp-pod 8080:80
+
+  # debug
+  kubectl logs myapp-pod
+  kubectl logs -l app=myapp
+  kubectl get pods -l app=myapp -o jsonpath='{.items[0].metadata.name}'
+  kubectl exec -ti $(kubectl get pods -l app=myapp -o jsonpath='{.items[0].metadata.name}') -- env | grep TEST_ENV
+  kubectl exec -ti $(kubectl get pods -l app=myapp -o jsonpath='{.items[0].metadata.name}') -- cat /etc/resolv.conf
+  kubectl exec -ti $(kubectl get pods -l app=myapp -o jsonpath='{.items[0].metadata.name}') -- curl my-app-service
 
   spec: --nie tworzy zmiennych środowiskowych na podstawie service'ów w pod poza zm. kubernetes, teraz używajmy dns
     enableServicesLinks: false
@@ -81,6 +88,18 @@ kubectl cluster-info
   
 # eventy na klastrze (np. działanie RS)
   kubectl get events
+
+# deployment
+kubectl scale deployment/nginx-deployment --replicas=0
+kubectl scale deployment nginx-deployment --replicas=3
+kubectl rollout history deployments/nginx-deployment
+kubectl rollout history deployment/nginx-deployment --revision=1
+kubectl rollout status deployment/nginx-deployment
+kubectl annotate deployment/nginx-deployment kubernetes.io/change-cause="env updated"
+kubectl rollout undo deployment/nginx-deployment
+kubectl annotate deployment/nginx-deployment kubernetes.io/change-cause="env removed"
+
+
 
 
 
