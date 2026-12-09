@@ -89,17 +89,21 @@ kubectl cluster-info
 # eventy na klastrze (np. działanie RS)
   kubectl get events
 
-# deployment
+# deployment (default strategy rollingupdate z maxSurge & maxUnavailable ), recreate (uwaga initialDelaySeconds w readinessProbe), 
 kubectl scale deployment/nginx-deployment --replicas=0
 kubectl scale deployment nginx-deployment --replicas=3
 kubectl rollout history deployments/nginx-deployment
 kubectl rollout history deployment/nginx-deployment --revision=1
-kubectl rollout status deployment/nginx-deployment
+kubectl rollout status deployment pkad 
 kubectl annotate deployment/nginx-deployment kubernetes.io/change-cause="env updated"
-kubectl rollout undo deployment/nginx-deployment
+kubectl rollout undo deployment nginx-deployment
 kubectl annotate deployment/nginx-deployment kubernetes.io/change-cause="env removed"
 
-
+# namespace
+  kubectx
+  kubectl ns staging
+  kubectl ns -
+  
 
 
 
