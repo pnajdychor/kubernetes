@@ -12,3 +12,7 @@ Pluginy:
   kubectx
   kubens
   do shella zsh powerlevel10k / oh my posh / oh my zsh
+
+Storage
+  Rook (implementacja ceph) - szybki i replikowalny do szybkich dysków
+  Longhorn -  oszukany rozproszony hostpath replikowalny
