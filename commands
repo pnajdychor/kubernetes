@@ -160,7 +160,9 @@
     # Reclaim Policy (co ma się stać z PV w razie usunięcia): Retain, Delete (pliki zostają), Recycle (pliki usuną sie)
     # Status (jaki jest aktualny status PV) 
 
-# Container Storage Interface (CSI)
+# StorageClass SC (ma provisioner wskazujący miejsce), tworzy automatycznie PV, który dziedziczy RetainPolicy z SC w momencie tworzenia
+
+# Container Storage Interface (CSI) - standard aktualny
 
 
     
