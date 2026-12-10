@@ -138,7 +138,7 @@
     apiVersion: v1
     kind: ConfigMap
     metadata:
-      name: subpath-overwrite-cm
+      name: cm
     data:
       appsettings.json: "our config"
 
@@ -164,9 +164,29 @@
 
 # Container Storage Interface (CSI) - standard aktualny
 
+# annotations (niefiltrowalne labele, dobre do komentarzy)
+  "metadata": {
+  "annotations": {
+    "description" : "comment",
+    "version" : "opis"
+  }
+}
 
+# ConfigMap cm 
+  kubectl create configmap cm_full_dir --from-file=./
+  kubectl create configmap fromenv --from-env-file=env-file-example # this=will \n line=2
+  kubectl create configmap test-config --from-file=s.json=service.json # klucz to s.json, wartość zawartość pliku service.json
+  kubectl get cm/nazwa_configmapy -o yaml  
 
-    
+    env:
+      - name: REDIS_HOST
+            valueFrom:
+              configMapKeyRef : 
+                name: pythonapi-cm
+                key: REDIS_HOST
+      envFrom:
+        - configMapRef:
+            name: pythonapi-cm
     
     
 
