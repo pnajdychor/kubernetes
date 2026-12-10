@@ -124,6 +124,47 @@
 
     kubectl get job,cj,pod
     kubectl delete jobs --all
+
+# volumes
+      
+      volumes:
+      - name: volumen_name
+        hostPath:  # lokalnie na 1 węźle (podatność na awarie), może zapchać (nie kontroluje storage)
+          path: /
+        emptyDir: {} # w podzie do współdzielenia, zrzucanie coredump
+        configMap:  # klucz (w tym np. plik) - wartość
+          name: subpath-overwrite-cm
+    
+    apiVersion: v1
+    kind: ConfigMap
+    metadata:
+      name: subpath-overwrite-cm
+    data:
+      appsettings.json: "our config"
+
+    apiVersion: v1
+    kind: Pod
+    spec:
+      containers:
+        volumeMounts:
+          - name: cm
+            mountPath: /etc/nowyplik.conf # zmieni lub utworzy tylko ten plik
+            subPath: appsettings.json # wartością tego klucza z ConfigMap
+          - name: cm
+              mountPath: /etc2 # nadpiszemy cały etc2
+
+  # PersistentVolumeClaim / PVC zgodność access mode i pojemność nie większa niż PV, namespace'owalne
+      volumeAttributesClassName, selector (można wskazać jawnie PV)
+    
+  # PersistentVolume / PV (na klaster, nie namespace'owalne , do usunięcia admin)
+    # Reclaim Policy (co ma się stać z PV w razie usunięcia): Retain, Delete (pliki zostają), Recycle (pliki usuną sie)
+    # Status (jaki jest aktualny status PV) 
+
+# Container Storage Interface (CSI)
+
+
+    
+    
     
 
   
