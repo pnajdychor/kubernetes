@@ -187,7 +187,13 @@
       envFrom:
         - configMapRef:
             name: pythonapi-cm
-    
+
+# ingress (trzeba w spec wskazac jawnie ingressClassName: nginx bo nie ma domyślnej jak w sc)
+  kubectl describe ingress python-ing # pokaże ładnie def. routingu
+  kubectl get ingress
+  kubectl get pods -n ingress-nginx
+  kubectl logs -f -n ingress-nginx <nazwa poda ingress controller>
+  
     
 
   
