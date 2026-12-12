@@ -16,3 +16,5 @@ Pluginy:
 Storage
   Rook (implementacja ceph) - szybki i replikowalny do szybkich dysków
   Longhorn -  oszukany rozproszony hostpath replikowalny
+
+# external-dns poprzez anotacje (jak ingress) automatycznie stworzymy wpis w dns
