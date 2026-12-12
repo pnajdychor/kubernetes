@@ -188,7 +188,7 @@
         - configMapRef:
             name: pythonapi-cm
 
-# ingress (trzeba w spec wskazac jawnie ingressClassName: nginx bo nie ma domyślnej jak w sc)
+# ingress (trzeba w spec wskazac jawnie ingressClassName: nginx bo nie ma domyślnej jak w sc), może być kilka ale nie mogą per host+path gryźć się
   kubectl describe ingress python-ing # pokaże ładnie def. routingu
   kubectl get ingress
   kubectl get pods -n ingress-nginx
@@ -210,6 +210,19 @@ spec:
             name: python-service
             port:
               number: 5002
+
+# Secret
+  kubectl get secret -o yaml
+  openssl req -newkey rsa:2048 -nodes -keyout key.pem -x509 -days 365 -out certificate.pem
+  kubectl create secret tls tls-localhost --key key.pem --cert certificate.pem
+ 
+# cert-manager  w ns cert-manager rozszerze kubernetesa o custom resource definition + dodajemy ClusterIssuer z wskazaniem np. na LetsEncrypt
+  kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.19.1/cert-manager.yaml
+
+
+
+
+  
   
     
 
