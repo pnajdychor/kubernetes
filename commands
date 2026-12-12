@@ -219,6 +219,10 @@ spec:
 # cert-manager  w ns cert-manager rozszerze kubernetesa o custom resource definition + dodajemy ClusterIssuer z wskazaniem np. na LetsEncrypt
   kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.19.1/cert-manager.yaml
 
+# Gateway api # ma wiekszą granulacje uprawnień (appdev,oper,infra), routing nie tylko http (też gRPC, udp/tcp) 
+  # Trzeba też zainstalować jakaś implementacje gateway controller (np. traefik, 
+    # można użyć transformator (ingress2gateway) plików ingress -> httpRoute (zwrócić uwagę na anotacje) 
+
 
 
 
