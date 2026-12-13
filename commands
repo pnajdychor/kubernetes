@@ -14,7 +14,7 @@
 
   # debug
   kubectl logs myapp-pod
-  kubectl logs -l app=myapp
+  kubectl logs -l app=myapp --prefix
   kubectl get pods -l app=myapp -o jsonpath='{.items[0].metadata.name}' # name poda z labela
   kubectl exec -ti $(kubectl get pods -l app=myapp -o jsonpath='{.items[0].metadata.name}') -- env | grep TEST_ENV
   kubectl exec -ti $(kubectl get pods -l app=myapp -o jsonpath='{.items[0].metadata.name}') -- cat /etc/resolv.conf
@@ -223,7 +223,14 @@ spec:
   # Trzeba też zainstalować jakaś implementacje gateway controller (np. traefik proxy, nginx gateway fabric, HAproxy) 
     # można użyć transformator (ingress2gateway) plików ingress -> httpRoute (zwrócić uwagę na anotacje) 
 
+# StatefulSet Sts uruchamianie replik po kolei, update od końca 
+  spec:
+    serviceName: stsf-service # mozna się odwołać do pierwszej instancji podname-0.service i z niej replikować
 
+# Bazy danych na klastrze
+  NoSQL - friendly features
+  Oracle - oficjalne obrazy i certyfikowany klaster
+  PostgreSQL - bez friendly features, Zalando (Patroni?), CloudNativePG (pod skrzydłami CNC)
 
 
   
