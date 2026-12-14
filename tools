@@ -18,3 +18,5 @@ Storage
   Longhorn -  oszukany rozproszony hostpath replikowalny
 
 # external-dns poprzez anotacje (jak ingress) automatycznie stworzymy wpis w dns
+
+# kind - tworzenie lokalnego klastra, lepsza alternatywa dla docker desktop, bo multinode per pod
