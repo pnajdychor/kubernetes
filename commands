@@ -223,14 +223,16 @@ spec:
   # Trzeba też zainstalować jakaś implementacje gateway controller (np. traefik proxy, nginx gateway fabric, HAproxy) 
     # można użyć transformator (ingress2gateway) plików ingress -> httpRoute (zwrócić uwagę na anotacje) 
 
-# StatefulSet Sts uruchamianie replik po kolei, update od końca 
+# StatefulSet Sts uruchamianie replik po kolei, update od końca , Pods in a StatefulSet have a unique ordinal index and a stable network identity
   spec:
     serviceName: stsf-service # mozna się odwołać do pierwszej instancji podname-0.service i z niej replikować
 
-# Bazy danych na klastrze
+# Bazy danych na klastrze korzystają z zainstalowanych operatorów
   NoSQL - friendly features
   Oracle - oficjalne obrazy i certyfikowany klaster
   PostgreSQL - bez friendly features, Zalando (Patroni?), CloudNativePG (pod skrzydłami CNC)
+
+# DaemonSet DS 
 
 
   
