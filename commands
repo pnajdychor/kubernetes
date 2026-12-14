@@ -19,6 +19,9 @@
   kubectl exec -ti $(kubectl get pods -l app=myapp -o jsonpath='{.items[0].metadata.name}') -- env | grep TEST_ENV
   kubectl exec -ti $(kubectl get pods -l app=myapp -o jsonpath='{.items[0].metadata.name}') -- cat /etc/resolv.conf
   kubectl exec -ti $(kubectl get pods -l app=myapp -o jsonpath='{.items[0].metadata.name}') -- curl my-app-service
+  kubectl get events 
+  kubectl events --for pod/pythonapi-deployment-7567cbfdbb-c8xqd
+  kubectl describe event
 
   spec: --nie tworzy zmiennych środowiskowych na podstawie service'ów w pod poza zm. kubernetes, teraz używajmy dns
     enableServicesLinks: false
@@ -188,7 +191,7 @@
         - configMapRef:
             name: pythonapi-cm
 
-# ingress (trzeba w spec wskazac jawnie ingressClassName: nginx bo nie ma domyślnej jak w sc), może być kilka ale nie mogą per host+path gryźć się
+# ingress instalacja dla kind troche inna. trzeba w spec wskazac jawnie ingressClassName: nginx bo nie ma domyślnej jak w sc), może być kilka ale nie mogą per host+path gryźć się
   kubectl describe ingress python-ing # pokaże ładnie def. routingu
   kubectl get ingress
   kubectl get pods -n ingress-nginx
@@ -232,7 +235,10 @@ spec:
   Oracle - oficjalne obrazy i certyfikowany klaster
   PostgreSQL - bez friendly features, Zalando (Patroni?), CloudNativePG (pod skrzydłami CNC)
 
-# DaemonSet DS 
+# DaemonSet DS - odpala się jeden per węzeł w klastrze (ok np.   dla monitoringu)
+
+# Assigning pods to nodes
+  1. Nodename 
 
 
   
