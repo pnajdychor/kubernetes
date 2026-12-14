@@ -15,6 +15,7 @@
   # debug
   kubectl logs myapp-pod
   kubectl logs -l app=myapp --prefix
+  kubectl describe pod myapp-pod
   kubectl get pods -l app=myapp -o jsonpath='{.items[0].metadata.name}' # name poda z labela
   kubectl exec -ti $(kubectl get pods -l app=myapp -o jsonpath='{.items[0].metadata.name}') -- env | grep TEST_ENV
   kubectl exec -ti $(kubectl get pods -l app=myapp -o jsonpath='{.items[0].metadata.name}') -- cat /etc/resolv.conf
