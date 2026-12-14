@@ -239,7 +239,23 @@ spec:
 # DaemonSet DS - odpala się jeden per węzeł w klastrze (ok np.   dla monitoringu)
 
 # Assigning pods to nodes
-  1. Nodename 
+  1. Nodename (wskazujemy jawnie noda w def. poda, jeśli nie ma noda wpada na 60s w pending i jest usuwana)
+  2. NodeSelector (wskazujemy w def. poda label noda)
+  3. Affinity 
+      spec:
+        affinity:
+          nodeAffinity:
+            requiredDuringSchedulingIgnoredDuringExecution:
+              nodeSelectorTerms: 
+              ...
+            preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 1 # suma wag
+              preference:
+              ...
+        spec:
+          affinity:
+            podAffinity:
+  4.
 
 
   
