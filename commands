@@ -285,9 +285,15 @@ spec:
           topologyKey: "topology.kubernetes.io/zone"
           whenUnsatisfiable: ScheduleAnyway
 
-
+  5. Tains (skazy) & tolerations
+       kubectl taint nodes node1 gpu=true:NoSchedule
+       kubectl taint nodes node1 key1=value1:NoExecute #jesli chodzi to wyleci i spróbuje się przenieść na inny
   
-  
+        spec:
+          tolerations:
+          - key: "gpu"
+            operator: "Exists"
+            effect: "NoSchedule"
     
 
   
