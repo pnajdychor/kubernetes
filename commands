@@ -301,6 +301,7 @@ spec:
             rola view nie pozwala odczytać secretów
 
     sealed-secret - zainstalowac w klastrze, jako operator na podzie
+      kubeseal --scope cluster-wide <secret.yaml >sealed-secret.json
             
 
   
