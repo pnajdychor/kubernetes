@@ -20,3 +20,7 @@ Storage
 # external-dns poprzez anotacje (jak ingress) automatycznie stworzymy wpis w dns
 
 # kind - tworzenie lokalnego klastra, lepsza alternatywa dla docker desktop, wezeł na kontener
+
+# sealed-secrets - współdzielenie secret'ów
+
+
