@@ -303,7 +303,16 @@ spec:
     sealed-secret - zainstalowac w klastrze, jako operator na podzie
       kubeseal --scope cluster-wide <secret.yaml >sealed-secret.json
             
+# Resources 
+    Memory - request = limit dla wszystkich app na klastrze !!! koniec i kropka, bo requesty bierze pod uwagę przy schedulowaniu na klaster.
+    CPU - requesty tak, limity lepiej nie ustawiać
+    QoS class on pod (kolejnośc wyrzucania od dołu):
+      Guaranteed (req=lim)
+      Burstable (lim > req)
+      BestEffort (bez ustawionych req i lim) 
 
+    LimitRange # trzeba per namespace
+   
   
   
     
