@@ -294,6 +294,15 @@ spec:
           - key: "gpu"
             operator: "Exists"
             effect: "NoSchedule"
+ 
+# Secret 
+    vs. cm: podmontowane jako ram dysk tylko do węzłów z korzystającymi podami
+            mogą być szyfrowane w etcd
+            rola view nie pozwala odczytać secretów
+            
+
+  
+  
     
 
   
