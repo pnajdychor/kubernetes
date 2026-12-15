@@ -299,6 +299,8 @@ spec:
     vs. cm: podmontowane jako ram dysk tylko do węzłów z korzystającymi podami
             mogą być szyfrowane w etcd
             rola view nie pozwala odczytać secretów
+
+    sealed-secret - zainstalowac w klastrze, jako operator na podzie
             
 
   
