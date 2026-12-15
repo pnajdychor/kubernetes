@@ -254,8 +254,36 @@ spec:
               ...
         spec:
           affinity:
-            podAffinity:
-  4.
+            podAffinity:    # dąży do max skupienia podów w regionie
+              topologyKey: topology.kubernetes.io/zone   # wartość się zgadza (skupienie)
+            podAntiAffinity:  # rozdzielamy na różne węzły
+              topologyKey: topology.kubernetes.io/zone  # wartość ma być różna (czyli po jednym na region, ale uwaga na domyślne parametry liczba RS, node, 25% rollingupdate )
+  4. Topology spread constra3ints
+
+      spec:
+        topologySpreadConstraints: # domyślnie respektuje afinity
+        - maxSkew: 1
+          topologyKey: zone  # między zonami suma nie może być większa niż maxSkew
+          whenUnsatisfiable: DoNotSchedule   # może być też ScheduleAnyway - wtedy miekki gdy nie spełni- gdziekolwiek
+          labelSelector:
+            matchLabels:
+              foo: bar
+        - maxSkew: 1
+          topologyKey: node # miedzy nodami
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              foo: bar
+        affinity:
+          nodeAffinity: # tu możemy wykluczyć np. zoneC
+
+        defaultConstraints:  
+        - maxSkew: 3
+          topologyKey: "kubernetes.io/hostname"
+          whenUnsatisfiable: ScheduleAnyway
+        - maxSkew: 5
+          topologyKey: "topology.kubernetes.io/zone"
+          whenUnsatisfiable: ScheduleAnyway
 
 
   
