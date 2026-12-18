@@ -305,13 +305,17 @@ spec:
             
 # Resources 
     Memory - request = limit dla wszystkich app na klastrze !!! koniec i kropka, bo requesty bierze pod uwagę przy schedulowaniu na klaster.
-    CPU - requesty tak, limity lepiej nie ustawiać
+    CPU - requesty tak, limity lepiej nie ustawiać                # YT: How to Blow up a Kubernetes Cluster - Felix Hoffmann, iteratec
     QoS class on pod (kolejnośc wyrzucania od dołu):
       Guaranteed (req=lim)
       Burstable (lim > req)
       BestEffort (bez ustawionych req i lim) 
 
-    LimitRange # trzeba per namespace
+    LimitRange   # default limit/request, max/min , per namespace
+
+    ResourceQuota    # per namespace , suma limitów/requestów, suma storage, pvc, liczba podów
+
+    PriorityClass    # można ustawić buckety pods-high, pods-mid, pods-low i podom nadawać PC
    
   
   
