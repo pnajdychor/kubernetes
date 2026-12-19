@@ -344,6 +344,10 @@ spec:
           value: 4
           periodSeconds: 15
         selectPolicy: Max
+
+  # Deployment strategy - canary release add new deployment with the same label
+
+  # Service mesh - dodatkowa zaawanasowana warstwa komunikacji sieciowej
   
     
 
