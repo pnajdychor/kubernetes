@@ -112,7 +112,7 @@
   kubectl get namespaces
   kubectl create ns nazwa
   kubectl apply -f . -n nazwa
-  kubectl config set-context --current <nazwa_ns>
+  kubectl config set-context --current --namespace=nazwa
   kubectl config current-context
   kubectl config get-contexts
   kubectl cluster-info
@@ -348,8 +348,58 @@ spec:
   # Deployment strategy - canary release add new deployment with the same label
 
   # Service mesh - dodatkowa zaawanasowana warstwa komunikacji sieciowej
-  
-    
+
+  # Drain Nodes
+    kubectl drain --ignore-daemonsets <node name>     # to drain the node
+    kubectl uncordon <node name>                      # to restore it
+
+    # PDB zabezpieczenie przed problemem z przeniesieniem podów z app stanowymi (np. bazy)
+        apiVersion: policy/v1
+          kind: PodDisruptionBudget
+          spec:
+            minAvailable: 2
+
+# Uprawnienia
+    ServiceAccount - uprawnienia do api dla podów 
+      spec:      
+        serviceAccountName: pods-reader       # w spec poda wskazujemy wczesniej utworzony SA
+        restartPolicy: Never
+        containers:
+          - name: echo
+            image: <image_with_kubectl>
+            command: ["kubectl","get","pods","-o","wide"]
+
+      ClusterRoleBinding    # spinamy ClusterRole i SA
+      
+       kind: ClusterRole      # ns omitted since ClusterRoles are not namespaced
+          apiVersion: rbac.authorization.k8s.io/v1
+          metadata:  
+            name: pods-reader
+          rules:
+          - apiGroups: ["*"]
+            resources: ["pods"]
+            verbs: ["get", "watch", "list"]
+
+  # tworzenie użytkownika (z wykorzystaniem SA)
+      apiVersion: v1
+        kind: Secret
+        metadata:
+          name: peter-secret
+          namespace: peter-ns
+          annotations:
+            kubernetes.io/service-account.name: peter
+        type: kubernetes.io/service-account-token
+
+      # TOKEN auth
+        TOKEN=$(kubectl get -n peter-ns secret peter-secret -o jsonpath='{.data.token}'|base64 --decode)
+        kubectl config set-credentials peter --token=$TOKEN
+        kubectl config set-context peter-context --cluster=docker-desktop --namespace=default --user=peter
+
+      # możemy dodać ClusterRole view (bez podglądu secretów)
+                lub  Role (per namespace)
+
+    # OIDC auth
+      
 
   
 
