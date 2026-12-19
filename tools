@@ -23,6 +23,6 @@ Storage
 
 # sealed-secrets - współdzielenie secret'ów
 
-# KEDA Kubernetes Event-Driven Autoscaling
+# KEDA Kubernetes Event-Driven Autoscaling rozszerzona alternatywa dla HPA, dużo connector'ów
 
 
