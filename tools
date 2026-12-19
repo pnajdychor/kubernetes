@@ -25,4 +25,6 @@ Storage
 
 # KEDA Kubernetes Event-Driven Autoscaling rozszerzona alternatywa dla HPA, dużo connector'ów
 
+# Service mesh - istio, Linkerd, Cilium, Consul
+
 
