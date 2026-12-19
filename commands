@@ -1,4 +1,4 @@
-
+# rozdzielamy klaster prod (iops)
 
 # w katalogu domowym config
 ~/.kube/config 
@@ -11,6 +11,7 @@
   kubectl get pod -A --selector="app=myapp"
   kubectl exec -ti myapp-pod -- curl localhost
   kubectl port-forward pod/myapp-pod 8080:80
+  kubectl run -it load-generator --rm --image=busybox --restart=Never -- /bin/sh -c "while sleep 0.01; do wget -q -O- http://php-apache; done"
 
   # debug
   kubectl logs myapp-pod
@@ -307,17 +308,42 @@ spec:
     Memory - request = limit dla wszystkich app na klastrze !!! koniec i kropka, bo requesty bierze pod uwagę przy schedulowaniu na klaster.
     CPU - requesty tak, limity lepiej nie ustawiać                # YT: How to Blow up a Kubernetes Cluster - Felix Hoffmann, iteratec
     QoS class on pod (kolejnośc wyrzucania od dołu):
-      Guaranteed (req=lim)
-      Burstable (lim > req)
-      BestEffort (bez ustawionych req i lim) 
+      3rd out Guaranteed (req=lim)
+      2nd out Burstable (lim > req)
+      1st out BestEffort (bez ustawionych req i lim) 
 
     LimitRange   # default limit/request, max/min , per namespace
 
     ResourceQuota    # per namespace , suma limitów/requestów, suma storage, pvc, liczba podów
 
-    PriorityClass    # można ustawić buckety pods-high, pods-mid, pods-low i podom nadawać PC
-   
-  
+    PriorityClass    # per klaster, można ustawić buckety pods-high, pods-mid, pods-low i nadawać podom PC, wyrzucanie niezależnie od QoS
+
+ # metrics-server
+   kubectl top pods -A
+   kubectl top node
+
+# HorizontalPodAutoscaler HPA - wymaga metrics-server, steruje ilością replik deploymentów, statefulSet, rs (w def. dp,ss,rs replicas bez znaczenia)
+    cpu
+    memory
+    pakiety/sek do poda, req/sek do ingress (wymaga metryki np. z Prometheusa)
+
+    behavior:         #  domyślnie
+      scaleDown:
+        stabilizationWindowSeconds: 300
+        policies:
+        - type: Percent
+          value: 100
+          periodSeconds: 15
+      scaleUp:
+        stabilizationWindowSeconds: 0
+        policies:
+        - type: Percent
+          value: 100
+          periodSeconds: 15
+        - type: Pods
+          value: 4
+          periodSeconds: 15
+        selectPolicy: Max
   
     
 
