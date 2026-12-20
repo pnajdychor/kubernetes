@@ -32,4 +32,6 @@ Storage
 
 # Network policy/Firewall recipes  https://github.com/ahmetb/kubernetes-network-policy-recipes
 
+# Silniki polityk - Kyverno, OPA
+
 
