@@ -418,6 +418,10 @@ spec:
             createSvc: test
             createPod: peter 
             imageName: nginx
+
+    # Network Policy w openshift ruch między projektami (ns) jest zabroniony
+        
+       
       
       
       
