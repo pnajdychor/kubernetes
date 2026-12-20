@@ -25,6 +25,10 @@
   kubectl events --for pod/pythonapi-deployment-7567cbfdbb-c8xqd
   kubectl describe event
 
+  kubectl debug -it pod-test-no-sh --image=nicolaka/netshoot -- tcpdump -n port 8080
+
+  kubectl debug -it <podname> --image=ubuntu --share-processes --copy-to=myapp-debug     # kopia poda pod debug
+
   spec: --nie tworzy zmiennych środowiskowych na podstawie service'ów w pod poza zm. kubernetes, teraz używajmy dns
     enableServicesLinks: false
 
@@ -347,7 +351,7 @@ spec:
 
   # Deployment strategy - canary release add new deployment with the same label
 
-  # Service mesh - dodatkowa zaawanasowana warstwa komunikacji sieciowej istio, linkerd
+  # Service mesh - dodatkowa zaawanasowana warstwa komunikacji sieciowej, szyfrowanie ruchu (w tym wew klastra) istio, linkerd
 
   # Drain Nodes
     kubectl drain --ignore-daemonsets <node name>     # to drain the node
@@ -423,8 +427,9 @@ spec:
         https://github.com/ahmetb/kubernetes-network-policy-recipes
         https://editor.networkpolicy.io/   # graficzny edytor
 
-        # Compare Container Network Interface CNI np. calico, cilium
+        # Compare Container Network Interface CNI np. calico, cilium (oba wspierają szyfrowanie domyślnie wyłączone)
         https://docs.google.com/spreadsheets/d/1qCOlor16Wp5mHd6MQxB5gUEQILnijyDLIExEpqmee2k/edit#gid=0
+          # eBPF  extended Berkeley Packet Filter - umożliwia odpalenie app na ruchu sieciowym w kernelu linux-a
         
        
       
