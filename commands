@@ -398,7 +398,28 @@ spec:
       # możemy dodać ClusterRole view (bez podglądu secretów)
                 lub  Role (per namespace)
 
-    # OIDC auth
+    # Certyfikatem - CSR -> approve -> odsyłanie
+
+    # OIDC auth - zalecany 
+
+    # Custom Resource Definition CRD
+      w CRD opisujemy wartości ze spec (createSvc,createPod,imageName) oraz kind: PodCreator , plural: podcreators
+      tworzymy SA_oper, role, bind_rbac
+      uruchamiamy deployment (poda) z uprawnieniami SA_oper z logiką w pętli zaczytującą spec w skrypcie operator.sh wywoływanym w image poda:
+        spec=$(kubectl get podcreators example-pod-creator -o json | jq ".spec") 
+      
+      Po uruchomieniu poda logika operator.sh zaczyta poniższy kind example:
+        Example:
+          apiVersion: bash-operators.peter/v1alpha1
+          kind: PodCreator
+          metadata:
+            name: example-pod-creator
+          spec:
+            createSvc: test
+            createPod: peter 
+            imageName: nginx
+      
+      
       
 
   
