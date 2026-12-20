@@ -431,8 +431,21 @@ spec:
         https://docs.google.com/spreadsheets/d/1qCOlor16Wp5mHd6MQxB5gUEQILnijyDLIExEpqmee2k/edit#gid=0
           # eBPF  extended Berkeley Packet Filter - umożliwia odpalenie app na ruchu sieciowym w kernelu linux-a
         
-       
-      
+  # Pod Security Admission  best practices, niekonfigurowalne per profile
+    Privileged (wszystko)
+    Baseline (hostpath, apparmor, selinux)
+    Restricted (root, sudo) 
+    
+      pod-security.kubernetes.io/enforce: baseline
+      pod-security.kubernetes.io/audit: restricted
+      pod-security.kubernetes.io/warn: restricted
+
+  # Admission Controllers =
+      # DefaultIngressClass
+      # DefaultStorageClass
+      # NamespaceAutoProvision
+      # Mutating webHooks   # zewnętrzny serwis kontroluje czy możemy coś zrobić na klastrze, Kyverno
+        
       
       
 
