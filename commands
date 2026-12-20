@@ -347,7 +347,7 @@ spec:
 
   # Deployment strategy - canary release add new deployment with the same label
 
-  # Service mesh - dodatkowa zaawanasowana warstwa komunikacji sieciowej
+  # Service mesh - dodatkowa zaawanasowana warstwa komunikacji sieciowej istio, linkerd
 
   # Drain Nodes
     kubectl drain --ignore-daemonsets <node name>     # to drain the node
@@ -420,6 +420,11 @@ spec:
             imageName: nginx
 
     # Network Policy w openshift ruch między projektami (ns) jest zabroniony
+        https://github.com/ahmetb/kubernetes-network-policy-recipes
+        https://editor.networkpolicy.io/   # graficzny edytor
+
+        # Compare Container Network Interface CNI np. calico, cilium
+        https://docs.google.com/spreadsheets/d/1qCOlor16Wp5mHd6MQxB5gUEQILnijyDLIExEpqmee2k/edit#gid=0
         
        
       
