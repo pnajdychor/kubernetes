@@ -1,3 +1,5 @@
+https://landscape.cncf.io/
+
 minikube - k8s cluster, 1 node, local
 kvm - virtual machine, based on linux kernel (better not to use with docker on the same machine), alternative for virtualbox
 kubeadm - cluster type
@@ -25,7 +27,7 @@ Storage
 
 # KEDA Kubernetes Event-Driven Autoscaling rozszerzona alternatywa dla HPA, dużo connector'ów
 
-# Service mesh - istio, Linkerd, Cilium, Consul
+# Service mesh - istio, Linkerd, (Cilium, Consul)
 
 # Network policy/Firewall recipes  https://github.com/ahmetb/kubernetes-network-policy-recipes
 
