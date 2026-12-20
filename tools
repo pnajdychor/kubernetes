@@ -27,4 +27,6 @@ Storage
 
 # Service mesh - istio, Linkerd, Cilium, Consul
 
+# Network policy/Firewall recipes  https://github.com/ahmetb/kubernetes-network-policy-recipes
+
 
