@@ -445,6 +445,9 @@ spec:
       # DefaultStorageClass
       # NamespaceAutoProvision
       # Mutating webHooks   # zewnętrzny serwis kontroluje czy możemy coś zrobić na klastrze, Kyverno
+
+ # VAULT
+   
         
  # HELM
       helm repo add workshop https://maciejkra.github.io/helm/
