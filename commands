@@ -446,9 +446,43 @@ spec:
       # NamespaceAutoProvision
       # Mutating webHooks   # zewnętrzny serwis kontroluje czy możemy coś zrobić na klastrze, Kyverno
 
- # VAULT
-   
-        
+ # VAULT 
+    # potrzebujemy Container Storage Interface CSI controller i vaulta
+      kubectl exec -it -n vault vault-0 -- sh
+        vault auth enable kubernetes
+        vault write auth/kubernetes/config kubernetes_host="https://$KUBERNETES_PORT_443_TCP_ADDR:443"
+        vault policy write internal-app - <<EOF
+          path "secret/data/db-pass" {
+          capabilities = ["read"]
+          }
+          EOF
+    # Tworzymy  role i spinamy z service account
+        vault write auth/kubernetes/role/database \
+        bound_service_account_names=app-sa \
+        bound_service_account_namespaces=default \
+        policies=internal-app \
+        ttl=20m
+
+    # Tworzymy SecretProviderClass  bez secretObjects (klaster) bezpieczniej, bo wstrzykujemy w poda
+    spec:
+      provider: vault
+      parameters:
+        vaultAddress: "http://vault.vault:8200"
+        roleName: "database"
+        objects: |
+          - objectName: "db-password"
+            secretPath: "secret/data/db-pass"
+            secretKey: "password"
+
+    # Podpinamy do poda jako volumen
+        volumes:
+      - name: secrets-store-inline
+        csi:
+          driver: secrets-store.csi.k8s.io
+          readOnly: true
+          volumeAttributes:
+            secretProviderClass: "vault-database"
+      
  # HELM
       helm repo add workshop https://maciejkra.github.io/helm/
       helm repo update #optional
