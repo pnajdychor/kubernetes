@@ -446,7 +446,7 @@ spec:
       # NamespaceAutoProvision
       # Mutating webHooks   # zewnętrzny serwis kontroluje czy możemy coś zrobić na klastrze, Kyverno
 
- # VAULT 
+ # VAULT  bezpieczniejszy niż secrety, mozliwośc zastosowania polityk haseł  (retencja, rotacja)
     # potrzebujemy Container Storage Interface CSI controller i vaulta
       kubectl exec -it -n vault vault-0 -- sh
         vault auth enable kubernetes
@@ -502,6 +502,11 @@ spec:
       
       helm pull workshop/hello-world --untar=true
       helm uninstall <release> -n <namespace> 
+
+      helm create <nazwa>
+      helm lint
+      helm template . --output-dir tmp --set python.replicas=5
+      
 
       
 
