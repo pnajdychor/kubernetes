@@ -506,6 +506,7 @@ spec:
       helm create <nazwa>
       helm lint
       helm template . --output-dir tmp --set python.replicas=5
+      helm upgrade --install test -n test ./python-api --create-namespace
       
 
       
