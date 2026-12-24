@@ -507,6 +507,45 @@ spec:
       helm lint
       helm template . --output-dir tmp --set python.replicas=5
       helm upgrade --install test -n test ./python-api --create-namespace
+
+# ArgoCD
+    Instalujemy CLI
+    argocd login localhost:8080 --username admin --insecure
+    argocd cluster list  # zarzadzane klastry
+    argocd app list   # lista apek
+
+    kubectl logs -n argocd deployment/argocd-server	    #	Logi API Server Argo CD
+    kubectl logs -n argocd deployment/argocd-repo-server	    #	Logi repozytoriów i renderowania
+    kubectl logs -n argocd statefulset/argocd-application-controller     #	Logi synchronizacji
+    kubectl get events -n argocd --sort-by='.lastTimestamp'	    #	 Zdarzenia chronologicznie
+
+ # Gateway API Controller - Envoy
+     helm status eg -n envoy-gateway-system	 # Status instalacji
+     kubectl get pods -n envoy-gateway-system
+     kubectl api-resources --api-group=gateway.networking.k8s.io
+     Tworzymy GatewayClass
+         apiVersion: gateway.networking.k8s.io/v1
+         kind: GatewayClass
+     kubectl get gatewayclass  # Który kontroler ma obsługiwać Gateway
+     Tworzymy Gateway
+         apiVersion: gateway.networking.k8s.io/v1
+         kind: Gateway
+        kubectl get gateway -A                            # Lista Gateway
+        kubectl describe gateway main-gateway -n default	      # Status listenerów
+        kubectl get svc -n envoy-gateway-system	          # Usługi data plane
+        kubectl get pods -n envoy-gateway-system	      # Pody kontrolera i proxy
+     HTTPRoute - konfiguracja
+        apiVersion: gateway.networking.k8s.io/v1
+        kind: HTTPRoute
+      kubectl get httproute -A		                        # Lista tras
+      kubectl describe httproute nginx-route -n default		      # Status trasy
+      kubectl get httproute nginx-route -n default -o yaml		      # Pełna definicja trasy
+
+    kubectl get svc -A --field-selector spec.type=LoadBalancer
+     
+     
+    
+  
       
 
       
