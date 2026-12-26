@@ -530,7 +530,7 @@ spec:
      Tworzymy Gateway
          apiVersion: gateway.networking.k8s.io/v1
          kind: Gateway
-        kubectl get gateway -A                            # Lista Gateway
+        kubectl get gateway -A                             # Lista Gateway
         kubectl describe gateway main-gateway -n default	      # Status listenerów
         kubectl get svc -n envoy-gateway-system	          # Usługi data plane
         kubectl get pods -n envoy-gateway-system	      # Pody kontrolera i proxy
@@ -542,7 +542,13 @@ spec:
       kubectl get httproute nginx-route -n default -o yaml		      # Pełna definicja trasy
 
     kubectl get svc -A --field-selector spec.type=LoadBalancer
-     
+
+  # MONITORING
+    centralne logowanie z deamonsetem przez agentów (dla kind konfigurujemy by metryki wystawiać na wszystkich adresach)
+    https://github.com/prometheus-operator/kube-prometheus (exportery)
+    LOKI Prometheus dla logów, indeksuje etykiety
+    OpenTelemetry / Otel collector (unifikacja dostarczania logów, metryk i trace ile przetwarzanie na krokach)
+    
      
     
   
