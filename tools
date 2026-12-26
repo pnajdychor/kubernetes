@@ -37,5 +37,7 @@ Storage
 # Kubernetes dashboard - ograniczony FE
 
 # Attack & Defend MITRE
+  https://www.microsoft.com/en-us/security/blog/2021/03/23/secure-containerized-environments-with-updated-threat-matrix-for-kubernetes/
   https://www.microsoft.com/en-us/security/blog/2020/04/02/attack-matrix-kubernetes/
+  https://microsoft.github.io/Threat-Matrix-for-Kubernetes/
 
