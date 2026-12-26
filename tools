@@ -1,5 +1,12 @@
 https://landscape.cncf.io/
 
+CKAppDev https://kubernetes.io/docs/concepts/
+CKAdm create cluster + https://kubernetes.io/docs/tasks/
+CKSS
+
+https://kube-score.com/
+https://learnkube.com/production-best-practices
+
 OKD - problem z kompatybilnością wersji, trudne aktualizacje
 minikube - k8s cluster, 1 node, local
 kvm - virtual machine, based on linux kernel (better not to use with docker on the same machine), alternative for virtualbox
@@ -35,6 +42,10 @@ Storage
 # Silniki polityk - Kyverno, Open Policy Agent OPA
 
 # Kubernetes dashboard - ograniczony FE
+# OpenLENS - lepszy dashboard darmowy (warto dorzuć prometheusa), zarzadza też helm-em
+# K9s - dashboard w konsoli
+
+# Telepresence - dobre dla dev do lokalnego odpalania app tak jakby była na klastrze
 
 # Attack & Defend MITRE
   https://www.microsoft.com/en-us/security/blog/2021/03/23/secure-containerized-environments-with-updated-threat-matrix-for-kubernetes/
