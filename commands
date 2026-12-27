@@ -616,7 +616,7 @@ spec:
     HPA ze skalowaniem do zero
 
   # Backup
-    Velero
+    Velero / Veeam Kasten K10
     Spanshot etcd
 
   
