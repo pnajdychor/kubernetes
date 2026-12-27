@@ -548,6 +548,9 @@ spec:
     https://github.com/prometheus-operator/kube-prometheus (exportery)
     LOKI Prometheus dla logów, indeksuje etykiety
     OpenTelemetry / Otel collector (unifikacja dostarczania logów, metryk i trace ile przetwarzanie na krokach)
+
+  # BACKUP
+    Commvault
     
      
     
