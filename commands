@@ -552,7 +552,76 @@ spec:
   # BACKUP
     Commvault
     
-     
+  TODO:
+  # HELM
+    Walidacja values przez values.schema.json, helm test
+    Publikacja chartu do rejestru OCI
+    chart-testing, lint, instalacja chartu
+    helmfile : aplikacja  zaleznościami jedną komendą
+    helm-diff i bezpieczny upgrade z automatycznym rollcabkiem
+
+  # Gateway API
+    TLS, routing po nagłówkach
+    Migracja ingress nginx: ingress2gateway i reczne przeniesienie adnotacji
+
+  # ArgoCD
+    app synchronizacja i wykrywanie dryftu i self-heal
+    applicationSet : jedna definicja, wiele środowisk
+    Sync wavem i środowska preview dla pull requestów
+
+  # Progressive delivery z Argo rollouts
+    Canary przez gateway API, reczne promowanie i przerwanie wdrożenia
+    analiza metryk z prometheusa i automatyczny rollback
+
+  # Polityki jako kod
+    ValidatingAdmissinPolicy i MutatingAdmissionPolicy: polityki w Common Expression Language  (CEL) wbudowane w k8s
+    Kyverno: ValidatingPolicy w CEL i porównanie z politykami wbudowanymi
+
+  # Bezpieczenstwo obrazow i kontenerow
+    Supply chain: cosign, dopuszczenie do klastra tylko podpisanych
+    Falco - wykrywanie podejrzanych zachowań w działających kontenerach
+
+  # Sieć z cilium
+    obserwacja ruchu w hubbie
+    Polityki sieciowe L3/L4 i L7
+
+  # Secrets
+    w repo gitops : sealed secrets
+    z sejfu: External secrets operator z Vault/OpenBao
+
+  # Platform API i portal dla dev
+    abstrakcja nad YAML-em dla programistó
+    kro: własny typ zasobu webApp, zależności między zasobami, zasoby tworzone warunkowo
+    WebApp wdrażana przez ArgoCD i sprawdzana politykami
+    Crossplane v2: kompozycje i zasoby poza klasterem, kro, crossplane czy wlasny operator
+    Backstage: portal dla dev nad API platformy
+
+  # Multi-tenancy
+    namespace z politykami, Capsule, vCluster
+
+  # AI & k8s
+    kubectl-ai
+    k8sgpt
+    serwer MCP dla k8s
+    obciązenia AI na k8s: dynamic resource allocation, przyciał GPU, inference Gateway
+
+  # Observability
+    OpenTelemetry operator: auto instrumentacja app bez zmian w kodzie
+    trace w grafana Tempo, metryki w Prometheus
+    SLO i altery burn-rate
+
+  # Autoscaling
+    KEDA: skalowanie od zdarzeń
+    VPA: zmiana zasobów poda bez restartu, in-place resize
+    HPA ze skalowaniem do zero
+
+  # Backup
+    Velero
+    Spanshot etcd
+
+  
+    
+  
     
   
       
