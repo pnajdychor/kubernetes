@@ -1,5 +1,9 @@
 import csv
 import json
+# load  - potrafi odczytać zawartość pliku do postaci listy i słowników
+# loads - s(s jak string) potrafi odczytać zawartość stringa do postaci listy i słowników
+# dump  - zapisuje słowniki/listy do pliku w formacie json
+# dumps - zapisuje słowniki/listy do postaci stringa
 
 def read_csv_file(filename:str) -> list:
     data = []
@@ -48,3 +52,14 @@ except FileNotFoundError:
     print("File not found.")
 except Exception as e:
     print("An error occurred:", e)
+
+
+
+try:
+    with open("contacts.json", encoding="utf8") as input_file:
+        data = json.load(input_file)
+except FileNotFoundError:
+    data = []
+
+for row in data:
+    print(f"Imię: {row['first_name']}, Adres e-mail: {row['email']}")
