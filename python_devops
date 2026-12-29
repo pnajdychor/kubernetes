@@ -1,1 +1,22 @@
-optymalizacja kolejności or/and w if
+optymalizacja kolejności warunków or/and w if
+
+Hierarchia wyjątków:
+BaseException
+├── Exception
+│   ├── AttributeError
+│   ├── ArithmeticError
+│   │   ├── FloatingPointError
+│   │   ├── OverflowError
+│   │   └── ZeroDivisionError
+│   ├── EOFError
+│   ├── NameError
+│   ├── LookupError
+│   │   ├── IndexError
+│   │   └── KeyError
+│   ├── StopIteration
+│   ├── OSError
+│   │   ├── FileExistsError
+│   │   └── PermissionError
+│   ├── TypeError
+│   └── ValueError
+└── KeyboardInterrupt
