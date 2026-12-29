@@ -1,7 +1,12 @@
 optymalizacja kolejności warunków or/and w if
 
-Hierarchia wyjątków:
+Hierarchia wyjątków bez pełnego rozwiniecia Exception:
 BaseException
+├── BaseExceptionGroup
+│   └── ExceptionGroup [*]
+├── GeneratorExit
+├── KeyboardInterrupt
+├── SystemExit
 ├── Exception
 │   ├── AttributeError
 │   ├── ArithmeticError
