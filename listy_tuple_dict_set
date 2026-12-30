@@ -1,0 +1,40 @@
+
+
+# Zbiory
+# - Pusty zbiór to tworzymy go za pomocą set()
+# - Do deklaracji możemy też użyć {1,2,3,4}
+# - Nie mają kluczy ani indeksów, bo kolejność nie ma znaczenia
+# - Nie przechowują duplikatów
+# - Możemy wykonywać operacje na zbiorach:
+#   - suma zbiorów
+#   - różnica na zbiorach
+#   - część wspólna
+#   - różnica symetryczna (suma zbiorów - część wspólna)
+
+a = {}
+b = set()
+# dict
+print(a, type(a))
+# set
+print(b, type(b))
+
+print("---" * 10)
+
+a = {1, 2, 3}
+b = set([1,2,3])
+
+# Tuple:
+# - Do deklaracji użwany nawiasu (), ale możemy go pominąć
+# - Tupla jednoelementowa wygląda tak (123,), a nie tak (123)!
+# - Są indeksowalne czyli elementy znajdują się na indeksach od 0.. len(my_tuple)
+# - Są niemutowalne
+
+fruits = "lemon", "apple", "mango"
+print('Pierwszy element', fruits[0])
+data = ("ksieradzinski@gmail.com",) # przecinek
+
+# Do wypakowywania musimy wiedzieć ile mamy wartości po prawej stronie
+# Po lewej musimy mieć zawsze tyle samo zmiennych
+# ValueError: too many values to unpack (expected 2)
+# ValueError: not enough values to unpack (expected 4, got 3)
+three_elements_tuple = 1,2,3
